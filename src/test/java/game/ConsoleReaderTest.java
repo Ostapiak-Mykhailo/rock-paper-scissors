@@ -15,17 +15,17 @@ public class ConsoleReaderTest {
         System.setIn(new ByteArrayInputStream("-1\n0\n3\n".getBytes()));
 
         ConsoleReader reader = new ConsoleReader();
-        int numberOfGames = reader.getNumberOfGames();
+        int numberOfGames = reader.getPositiveNumberOfGames();
 
         assertThat(numberOfGames).isEqualTo(3);
     }
 
     @Test
-    void getNumberOfGamesShouldNotFailWhenLettersPassed() throws IOException {
+    void getPositiveNumberOfGamesShouldNotFailWhenLettersPassed() throws IOException {
         System.setIn(new ByteArrayInputStream("abc\n1\n".getBytes()));
 
         ConsoleReader reader = new ConsoleReader();
-        int result = reader.getNumberOfGames();
+        int result = reader.getPositiveNumberOfGames();
 
         assertThat(result).isEqualTo(1);
     }
@@ -41,21 +41,21 @@ public class ConsoleReaderTest {
     }
 
     @Test
-    void getMoveFromPlayerShouldReturnPassedNumberWithinExpectedRange() throws IOException {
+    void getValidMoveFromPlayerShouldReturnPassedNumberWithinExpectedRange() throws IOException {
         System.setIn(new ByteArrayInputStream("-16\n20\n1\n".getBytes()));
 
         ConsoleReader reader = new ConsoleReader();
-        int playerMove = reader.getMoveFromPlayer();
+        int playerMove = reader.getValidMoveFromPlayer();
 
         assertThat(playerMove).isEqualTo(1);
     }
 
     @Test
-    void getMoveFromPlayerShouldNotFailWhenLettersPassed() throws IOException {
+    void getValidMoveFromPlayerShouldNotFailWhenLettersPassed() throws IOException {
         System.setIn(new ByteArrayInputStream("abc\n1\n".getBytes()));
 
         ConsoleReader reader = new ConsoleReader();
-        int result = reader.getMoveFromPlayer();
+        int result = reader.getValidMoveFromPlayer();
 
         assertThat(result).isEqualTo(1);
     }

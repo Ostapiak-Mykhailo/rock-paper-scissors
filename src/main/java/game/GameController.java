@@ -9,24 +9,26 @@ import java.io.IOException;
 @Getter
 public class GameController {
 
+    private final ComputerPlayer comPlayer;
     private final ConsoleReader consoleReader;
     private String userName;
     private int round = 1;
     private int playerScore;
     private int computerScore;
 
-    public GameController(ConsoleReader consoleReader) {
+    public GameController(ConsoleReader consoleReader, ComputerPlayer comPlayer) {
         this.consoleReader = consoleReader;
+        this.comPlayer = comPlayer;
     }
 
     public void runApp() throws IOException {
         userName = consoleReader.getUserName();
-        int gamesNumber = consoleReader.getNumberOfGames();
+        int gamesNumber = consoleReader.getPositiveNumberOfGames();
         log.info("Game started. Player {}, Games {}", userName, gamesNumber);
         while (round <= gamesNumber) {
             consoleReader.suggestMove();
-            int playerNumber = consoleReader.getMoveFromPlayer();
-            int computerNumber = getMoveFromComputer();
+            int playerNumber = consoleReader.getValidMoveFromPlayer();
+            int computerNumber = comPlayer.getMoveFromComputer();
             Move playerMove = findMove(playerNumber);
             Move computerMove = findMove(computerNumber);
             Result result = defineWinner(playerMove, computerMove);
@@ -39,7 +41,7 @@ public class GameController {
         printGameResult();
     }
 
-    void changeScore(Result result) {
+    private void changeScore(Result result) {
         if (result.equals(Result.PLAYER_WINS)) {
             playerScore++;
         } else if (result.equals(Result.COMPUTER_WINS)) {
@@ -47,11 +49,7 @@ public class GameController {
         }
     }
 
-    private int getMoveFromComputer() {
-        return (int) (Math.random() * 3) + 1;
-    }
-
-    Move findMove(int move) {
+    private Move findMove(int move) {
         switch (move) {
             case 1 -> {
                 return Move.ROCK;
@@ -66,7 +64,7 @@ public class GameController {
         }
     }
 
-    Result defineWinner(Move playerMove, Move computerMove) {
+    private Result defineWinner(Move playerMove, Move computerMove) {
         if (playerMove.equals(computerMove)) {
             return Result.DRAW;
         } else if (playerMove.equals(Move.ROCK) && computerMove.equals(Move.SCISSORS) ||

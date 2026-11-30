@@ -11,11 +11,11 @@ public class ConsoleReader {
 
     private final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
 
-    public String getInput() throws IOException {
+    private String getInput() throws IOException {
         return reader.readLine();
     }
 
-    public void suggestMove() {
+    void suggestMove() {
         System.out.println("""
                 Please make your move:
                 Enter 1 to choose Rock
@@ -28,7 +28,7 @@ public class ConsoleReader {
         return getInput();
     }
 
-    int getNumberOfGames() throws IOException {
+    int getPositiveNumberOfGames() throws IOException {
         System.out.println("How many times would you like to play?");
         int gamesNumber = -1;
         while (gamesNumber <= 0) {
@@ -46,7 +46,7 @@ public class ConsoleReader {
         return gamesNumber;
     }
 
-    int getMoveFromPlayer() throws IOException {
+    int getValidMoveFromPlayer() throws IOException {
         int move = -1;
         while (move < 1 || move > 3) {
             String input = getInput();
