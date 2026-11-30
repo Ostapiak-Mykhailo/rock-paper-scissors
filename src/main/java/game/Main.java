@@ -6,7 +6,9 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
-        GameController controller = new GameController();
+        ConsoleReader reader = new ConsoleReader();
+        ComputerPlayer cp = new ComputerPlayer();
+        GameController controller = new GameController(reader, cp);
         controller.runApp();
     }
 }
